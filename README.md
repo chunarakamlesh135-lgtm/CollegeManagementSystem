@@ -91,6 +91,37 @@ python manage.py runserver
 Open in browser:
 
 [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+## Project Screenshots
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Student Registration
+![Student Registration](screenshots/student-registration.png)
+
+### Student List
+![Student List](screenshots/student-list.png)
+
+### Faculty Dashboard
+![Faculty Dashboard](screenshots/faculty-dashboard.png)
+
+### Attendance Management
+![Attendance Management](screenshots/attendance.png)
+
+### Fees Management
+![Fees Management](screenshots/fees-management.png)
+
+### Course Management
+![Course Management](screenshots/course-management.png)
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+## Developer
+
+College Management System Project
+
+**Status:** Development Completed – Testing and Improvements Ongoing
 
 ## Developer
 
