@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fee Registration</title>
+    <link rel="stylesheet" href="{% static 'css/fees.css' %}">
+</head>
+<body>
+
+    <h2>Student Fee Registration</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Student:</label>
+        <select name="student" required>
+            <option value="">Select Student</option>
+
+            {% for student in students %}
+                <option value="{{ student.id }}">
+                    {{ student.full_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Total Fees:</label>
+        <input type="number" name="total_fees" step="0.01" required>
+
+        <br><br>
+
+        <label>Paid Amount:</label>
+        <input type="number" name="paid_amount" step="0.01" required>
+
+        <br><br>
+
+        <label>Payment Date:</label>
+        <input type="date" name="payment_date" required>
+
+        <br><br>
+
+        <label>Payment Mode:</label>
+        <select name="payment_mode" required>
+            <option value="">Select Payment Mode</option>
+            <option value="Cash">Cash</option>
+            <option value="UPI">UPI</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Card">Card</option>
+        </select>
+
+        <br><br>
+
+        <label>Description:</label>
+        <textarea name="description"></textarea>
+
+        <br><br>
+
+        <button type="submit">Submit Fees</button>
+
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .card h2 {
+            color: #34495e;
+        }
+
+        .card h3 {
+            color: #2980b9;
+            font-size: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2980b9;
+            color: white;
+        }
+
+        a {
+            color: #2980b9;
+            text-decoration: none;
+        }
+        
+.card {
+    transition: 0.3s;
+    border-top: 5px solid #3498db;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px #bbb;
+}
+
+.card:nth-child(1) {
+    border-top-color: #3498db;
+}
+
+.card:nth-child(2) {
+    border-top-color: #27ae60;
+}
+
+.card:nth-child(3) {
+    border-top-color: #e84393;
+}
+
+button {
+    background-color: #2980b9;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #1c5980;
+    transform: scale(1.05);
+}
+
+.navbar {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.navbar h2 {
+    color: white;
+    margin: 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #f1c40f;
+}
+
+
+/* Main Dashboard Layout */
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Left Sidebar */
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: #2c3e50;
+    color: white;
+    padding: 20px 15px;
+    box-sizing: border-box;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    color: white;
+    text-align: center;
+    font-size: 21px;
+    margin-bottom: 30px;
+}
+
+.sidebar a,
+.dropdown-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    color: white;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.sidebar a:hover,
+.dropdown-btn:hover {
+    background: #34495e;
+    color: #f1c40f;
+    transform: none;
+}
+
+/* Dropdown Menu */
+.dropdown-content {
+    display: none;
+    padding-left: 15px;
+}
+
+.dropdown-content a {
+    font-size: 14px;
+    background: #34495e;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    box-sizing: border-box;
+    margin-left: 250px;
+}
+
+.dropdown-btn span {
+    float: right;
+}
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+    }
+
+    .main-content {
+        padding: 15px;
+        margin-left: 0;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+.dropdown-content {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+.dropdown-content.show {
+    max-height: 300px;
+    opacity: 1;
+}
+
+.dropdown-btn span {
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.dropdown-btn.active span {
+    transform: rotate(180deg);
+}
+.sidebar a.active {
+    background: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+.sidebar a.active:hover {
+    background: #2980b9;
+}
+
+.dropdown-btn.active {
+    background: #34495e;
+    color: #f1c40f;
+}
+/* User Profile */
+.user-profile {
+    text-align: center;
+    padding: 15px 10px;
+    margin-bottom: 25px;
+    background: #34495e;
+    border-radius: 10px;
+}
+.user-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 10px;
+    background: #3498db;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.user-profile p {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.user-profile small {
+    color: #bdc3c7;
+    font-size: 12px;
+}
+/* Sidebar Footer */
+.sidebar-footer {
+    margin-top: 30px;
+    padding: 15px 5px;
+    border-top: 1px solid #566573;
+    text-align: center;
+}
+
+.sidebar-footer p {
+    color: white;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.sidebar-footer small {
+    color: #bdc3c7;
+    font-size: 11px;
+}
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        min-height: auto;
+        overflow-y: visible;
+    }
+
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+}
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+    background: #2c3e50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    transition: background 0.3s ease;
+}
+
+.mobile-menu-btn:hover {
+    background: #3498db;
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: block;
+        margin: 10px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .sidebar.mobile-open {
+        display: block;
+    }
+}
+@media screen and (max-width: 768px) {
+    body .mobile-menu-btn {
+        display: block !important;
+        position: relative;
+        z-index: 2000;
+        width: auto;
+        background: #2c3e50;
+        color: white;
+        padding: 12px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="mobile-menu-btn" onclick="toggleSidebar()">
+    ☰ Menu
+</button>
+
+<div class="dashboard-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>College Management</h2>
+
+<div class="user-profile">
+    <div class="user-icon">
+    {{ request.user.username|first|upper }}
+</div>
+
+    <p>{{ request.user.username }}</p>
+    <small>Logged-in User</small>
+</div>
+
+        <a href="{% url 'student_dashboard' %}">
+            🏠 Dashboard
+        </a>
+
+        <!-- Students Dropdown -->
+        <button class="dropdown-btn"
+                onclick="toggleDropdown('studentsMenu')">
+            👨‍🎓 Students <span>▼</span>
+        </button>
+
+        <div class="dropdown-content" id="studentsMenu">
+            <a href="{% url 'student_register' %}">Register Student</a>
+            <a href="{% url 'student_list' %}">Student List</a>
+        </div>
+        <!-- Faculty Dropdown -->
+<button class="dropdown-btn"
+        onclick="toggleDropdown('facultyMenu')">
+    👨‍🏫 Faculty <span>▼</span>
+</button>
+
+<div class="dropdown-content" id="facultyMenu">
+    <a href="{% url 'faculty_list' %}">Faculty List</a>
+</div>
+
+<!-- Courses Dropdown -->
+<button class="dropdown-btn"
+        onclick="toggleDropdown('coursesMenu')">
+    📚 Courses <span>▼</span>
+</button>
+
+<div class="dropdown-content" id="coursesMenu">
+    <a href="{% url 'course_register' %}">Course Register</a>
+    <a href="{% url 'course_list' %}">Course List</a>
+</div>
+    <!-- Attendance Dropdown -->
+<button class="dropdown-btn"
+        onclick="toggleDropdown('attendanceMenu')">
+    📅 Attendance <span>▼</span>
+</button>
+
+<div class="dropdown-content" id="attendanceMenu">
+    <a href="{% url 'attendance_dashboard' %}">Attendance Dashboard</a>
+    <a href="{% url 'mark_attendance' %}">Mark Attendance</a>
+    <a href="{% url 'attendance_list' %}">Attendance List</a>
+</div>
+
+        <!-- Fees Dropdown -->
+        <button class="dropdown-btn"
+                onclick="toggleDropdown('feesMenu')">
+            💰 Fees <span>▼</span>
+        </button>
+
+        <div class="dropdown-content" id="feesMenu">
+            <a href="{% url 'fee_register' %}">Fee Register</a>
+            <a href="{% url 'fee_list' %}">Fees List</a>
+        </div>
+
+        <!-- Exams Dropdown -->
+        <button class="dropdown-btn"
+                onclick="toggleDropdown('examsMenu')">
+            📝 Exams <span>▼</span>
+        </button>
+
+        <div class="dropdown-content" id="examsMenu">
+            <a href="{% url 'exam_register' %}">Exam Register</a>
+            <a href="{% url 'exam_list' %}">Exam List</a>
+            <a href="{% url 'marks_entry' %}">Marks Entry</a>
+            <a href="{% url 'marks_list' %}">Marks List</a>
+            <a href="{% url 'student_result_dashboard' %}">
+                Student Result Dashboard
+            </a>
+        </div>
+
+        <a href="{% url 'user_logout' %}">
+            🚪 Logout
+        </a>
+        <div class="sidebar-footer">
+    <p>College Management System</p>
+    <small>Version 1.0</small>
+</div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+
+    <h1>Student Dashboard</h1>
+    <p>College Management System</p>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h2>👨‍🎓 Total Students</h2>
+            <h3>{{ total_students }}</h3>
+        </div>
+
+        <div class="card">
+            <h2>👨Male Students</h2>
+            <h3>{{ male_students }}</h3>
+        </div>
+
+        <div class="card">
+            <h2>👩Female Students</h2>
+            <h3>{{ female_students }}</h3>
+        </div>
+
+    </div>
+    <h2>Student Gender Statistics</h2>
+
+<div style="width: 350px; margin: 30px auto;">
+    <canvas id="genderChart"></canvas>
+</div>
+    <h2>Recently Registered Students</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Gender</th>
+        </tr>
+
+        {% for student in recent_students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>
+                <a href="{% url 'student_profile' student.id %}">
+                    {{ student.full_name }}
+                </a>
+            </td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.gender }}</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="4">No students registered yet.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+    <br><br>
+
+<a href="{% url 'student_register' %}">
+    <button type="button">Register New Student</button>
+</a>
+
+<a href="{% url 'student_list' %}">
+    <button type="button">View All Students</button>
+</a>
+</main>
+</div>
+<script>
+function toggleSidebar() {
+
+    const sidebar = document.querySelector(".sidebar");
+
+    sidebar.classList.toggle("mobile-open");
+
+}
+ function toggleDropdown(menuId) {
+
+    const menu = document.getElementById(menuId);
+    const button = menu.previousElementSibling;
+
+    menu.classList.toggle("show");
+    button.classList.toggle("active");
+
+}
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sidebarLinks = document.querySelectorAll(".sidebar a");
+
+    sidebarLinks.forEach(function (link) {
+
+        if (link.pathname === window.location.pathname) {
+
+            link.classList.add("active");
+
+            const dropdown = link.closest(".dropdown-content");
+
+            if (dropdown) {
+                dropdown.classList.add("show");
+                dropdown.previousElementSibling.classList.add("active");
+            }
+
+        }
+
+    });
+
+});
+    const maleCount = Number("{{ male_students }}");
+    const femaleCount = Number("{{ female_students }}");
+
+    const ctx = document.getElementById('genderChart');
+
+    new Chart(ctx, {
+        type: 'pie',
+
+        data: {
+            labels: ['Male Students', 'Female Students'],
+
+            datasets: [{
+                data: [maleCount, femaleCount],
+
+                backgroundColor: [
+                    '#3498db',
+                    '#e84393'
+                ],
+
+                borderWidth: 2
+            }]
+        },
+
+        options: {
+            responsive: true,
+            plugins: {
+    legend: {
+        position: 'bottom'
+    },
+
+    tooltip: {
+        callbacks: {
+            label: function(context) {
+                let total = context.dataset.data.reduce(
+                    (sum, value) => sum + value, 0
+                );
+
+                let percentage = total > 0
+                    ? ((context.raw / total) * 100).toFixed(1)
+                    : 0;
+
+                return context.label + ': ' + percentage + '%';
+            }
+        }
+    }
+}
+
+        }
+    });
+</script>
+
+</body>
+</html>

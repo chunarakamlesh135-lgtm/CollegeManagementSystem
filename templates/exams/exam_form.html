@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .exam-container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #ddd;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1c5980;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="exam-container">
+
+    <h2>Exam Registration Form</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Exam Name</label>
+        <input type="text" name="exam_name" placeholder="Enter Exam Name" required>
+
+        <label>Course</label>
+        <input type="text" name="course" placeholder="Enter Course Name" required>
+
+        <label>Exam Date</label>
+        <input type="date" name="exam_date" required>
+
+        <label>Start Time</label>
+        <input type="time" name="start_time" required>
+
+        <label>End Time</label>
+        <input type="time" name="end_time" required>
+
+        <label>Total Marks</label>
+        <input type="number" name="total_marks" min="1" placeholder="Enter Total Marks" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="4" placeholder="Enter Exam Details"></textarea>
+
+        <button type="submit">Register Exam</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

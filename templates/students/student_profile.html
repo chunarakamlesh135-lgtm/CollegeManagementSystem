@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Profile</title>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Profile</h1>
+        {% if student.photo %}
+    <img src="{{ student.photo.url }}"
+         alt="Student Photo"
+         width="150"
+         height="150">
+{% else %}
+    <p>No Photo Uploaded</p>
+{% endif %}
+        <p><b>Student ID:</b> {{ student.id }}</p>
+        <p><b>Full Name:</b> {{ student.full_name }}</p>
+        <p><b>Email:</b> {{ student.email }}</p>
+        <p><b>Phone:</b> {{ student.phone }}</p>
+        <p><b>Gender:</b> {{ student.gender }}</p>
+        <p><b>Date of Birth:</b> {{ student.date_of_birth }}</p>
+        <p><b>Address:</b> {{ student.address }}</p>
+        <p><b>Registration Date:</b> {{ student.created_at }}</p>
+
+        <a href="{% url 'student_list' %}">Back to Student List</a>
+    </div>
+
+</body>
+</html>

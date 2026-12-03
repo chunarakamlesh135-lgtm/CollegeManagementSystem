@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Faculty | College Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/faculty.css' %}">
+</head>
+<body>
+
+<div class="page-container">
+
+    <div class="form-card">
+
+        <div class="form-header">
+            <h2>Faculty Registration</h2>
+            <p>Add a new faculty member to your college</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name"
+                           placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone"
+                           placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" name="department"
+                           placeholder="Enter department" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Designation</label>
+                    <input type="text" name="designation"
+                           placeholder="Enter designation" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Qualification</label>
+                    <input type="text" name="qualification"
+                           placeholder="Enter qualification" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Joining Date</label>
+                    <input type="date" name="joining_date" required>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Register Faculty</button>
+                <a href="{% url 'faculty_list' %}">Back to Faculty List</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

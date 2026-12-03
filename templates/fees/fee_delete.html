@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Fee</title>
+</head>
+<body>
+
+    <h2>Delete Fee Record</h2>
+
+    <p>Are you sure you want to delete the fee record of
+        <strong>{{ fee.student.full_name }}</strong>?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Yes, Delete</button>
+
+        <a href="{% url 'fee_list' %}">Cancel</a>
+    </form>
+
+</body>
+</html>

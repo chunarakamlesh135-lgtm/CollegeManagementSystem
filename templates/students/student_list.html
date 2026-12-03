@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student List</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Registered Students</h1>
+    <p class="subtitle">College Management System</p>
+
+    <!-- Dashboard Buttons -->
+    <div class="top-buttons">
+
+        <a href="{% url 'student_dashboard' %}" class="btn dashboard-btn">
+            Student Dashboard
+        </a>
+
+        <a href="{% url 'export_students_excel' %}" class="btn excel-btn">
+            Download Excel
+        </a>
+
+        <a href="{% url 'export_students_pdf' %}" class="btn pdf-btn">
+            Download PDF
+        </a>
+
+    </div>
+
+    <!-- Search Form -->
+    <form method="GET" class="search-form">
+
+        <input type="text"
+               name="search"
+               placeholder="Search Student Name"
+               value="{{ search|default:'' }}">
+
+        <select name="gender">
+            <option value="">All Gender</option>
+
+            <option value="Male"
+                {% if gender == "Male" %}selected{% endif %}>
+                Male
+            </option>
+
+            <option value="Female"
+                {% if gender == "Female" %}selected{% endif %}>
+                Female
+            </option>
+
+            <option value="Other"
+                {% if gender == "Other" %}selected{% endif %}>
+                Other
+            </option>
+        </select>
+
+        <button type="submit" class="btn search-btn">
+            Search / Filter
+        </button>
+
+        <a href="{% url 'student_list' %}" class="btn reset-btn">
+            Reset
+        </a>
+
+    </form>
+
+    <!-- Student Table -->
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Gender</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+                    <td>{{ student.id }}</td>
+
+                    <td>
+                        <a href="{% url 'student_profile' student.id %}"
+                           class="student-name">
+                            {{ student.full_name }}
+                        </a>
+                    </td>
+
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.phone }}</td>
+                    <td>{{ student.gender }}</td>
+
+                    <td>
+                        <div class="action-buttons">
+
+                            <a href="{% url 'edit_student' student.id %}"
+                               class="edit-btn">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'delete_student' student.id %}"
+                               class="delete-btn">
+                                Delete
+                            </a>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">No students registered yet.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+
+            <a href="?page=1&search={{ search|urlencode }}&gender={{ gender|urlencode }}">
+                First
+            </a>
+
+            <a href="?page={{ page_obj.previous_page_number }}&search={{ search|urlencode }}&gender={{ gender|urlencode }}">
+                Previous
+            </a>
+
+        {% endif %}
+
+        <span>
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+
+            <a href="?page={{ page_obj.next_page_number }}&search={{ search|urlencode }}&gender={{ gender|urlencode }}">
+                Next
+            </a>
+
+            <a href="?page={{ page_obj.paginator.num_pages }}&search={{ search|urlencode }}&gender={{ gender|urlencode }}">
+                Last
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Register Student -->
+    <div class="register-section">
+
+        <a href="{% url 'student_register' %}" class="register-btn">
+            + Register New Student
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

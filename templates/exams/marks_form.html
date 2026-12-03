@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Marks Entry</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #ddd;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1c5980;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Marks Entry</h2>
+    {% if error %}
+    <p style="color: red; text-align: center; font-weight: bold;">
+        {{ error }}
+    </p>
+{% endif %}
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Student</label>
+
+        <select name="student" required>
+            <option value="">-- Select Student --</option>
+
+            {% for student in students %}
+            <option value="{{ student.id }}">
+                {{ student.full_name }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Select Exam</label>
+
+        <select name="exam" required>
+            <option value="">-- Select Exam --</option>
+
+            {% for exam in exams %}
+            <option value="{{ exam.id }}">
+                {{ exam.exam_name }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Obtained Marks</label>
+
+        <input type="number"
+               name="obtained_marks"
+               min="0"
+               placeholder="Enter Obtained Marks"
+               required>
+
+        <button type="submit">Submit Marks</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

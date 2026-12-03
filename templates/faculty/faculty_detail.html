@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Details</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/faculty.css' %}">
+</head>
+<body>
+
+    <h1>Faculty Details</h1>
+
+    <div class="card faculty-detail-card">
+
+        <h2>{{ faculty.full_name }}</h2>
+
+        <p><strong>Email:</strong> {{ faculty.email }}</p>
+        <p><strong>Phone:</strong> {{ faculty.phone }}</p>
+        <p><strong>Department:</strong> {{ faculty.department }}</p>
+        <p><strong>Designation:</strong> {{ faculty.designation }}</p>
+        <p><strong>Qualification:</strong> {{ faculty.qualification }}</p>
+        <p><strong>Joining Date:</strong> {{ faculty.joining_date }}</p>
+
+        <br>
+
+        <a href="{% url 'faculty_list' %}">Back to Faculty List</a>
+        <a href="{% url 'edit_faculty' faculty.id %}">Edit Faculty</a>
+
+    </div>
+
+</body>
+</html>

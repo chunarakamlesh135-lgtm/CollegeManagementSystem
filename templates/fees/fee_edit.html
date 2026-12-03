@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Fee</title>
+</head>
+<body>
+
+    <h2>Edit Student Fee</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Student Name:</label>
+        <input type="text" value="{{ fee.student.full_name }}" readonly>
+
+        <br><br>
+
+        <label>Total Fees:</label>
+        <input type="number" name="total_fees"
+               value="{{ fee.total_fees }}" step="0.01" required>
+
+        <br><br>
+
+        <label>Paid Amount:</label>
+        <input type="number" name="paid_amount"
+               value="{{ fee.paid_amount }}" step="0.01" required>
+
+        <br><br>
+
+        <label>Payment Date:</label>
+        <input type="date" name="payment_date"
+               value="{{ fee.payment_date|date:'Y-m-d' }}" required>
+
+        <br><br>
+
+        <label>Payment Mode:</label>
+        <select name="payment_mode" required>
+            <option value="Cash" {% if fee.payment_mode == "Cash" %}selected{% endif %}>Cash</option>
+            <option value="UPI" {% if fee.payment_mode == "UPI" %}selected{% endif %}>UPI</option>
+            <option value="Bank Transfer" {% if fee.payment_mode == "Bank Transfer" %}selected{% endif %}>Bank Transfer</option>
+            <option value="Card" {% if fee.payment_mode == "Card" %}selected{% endif %}>Card</option>
+        </select>
+
+        <br><br>
+
+        <label>Description:</label>
+        <textarea name="description">{{ fee.description }}</textarea>
+
+        <br><br>
+
+        <button type="submit">Update Fee</button>
+        <a href="{% url 'fee_list' %}">Cancel</a>
+
+    </form>
+
+</body>
+</html>

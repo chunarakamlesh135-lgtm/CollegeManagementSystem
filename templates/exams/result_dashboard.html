@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Result Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .filter-box, .card, .table-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        select, button {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #2980b9;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #2980b9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        @media(max-width: 700px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Result Dashboard</h2>
+
+    <div class="filter-box">
+
+        <form method="GET">
+
+            <label><strong>Select Student:</strong></label>
+
+            <select name="student" required>
+                <option value="">-- Select Student --</option>
+
+                {% for student in students %}
+                <option value="{{ student.id }}"
+                    {% if selected_student and student.id == selected_student.id %}selected{% endif %}>
+                    {{ student.full_name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">View Result</button>
+
+        </form>
+
+    </div>
+
+    {% if selected_student %}
+
+    <h3>Student: {{ selected_student.full_name }}</h3>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>{{ total_obtained }}</h3>
+            <p>Total Obtained Marks</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ total_maximum }}</h3>
+            <p>Total Maximum Marks</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ overall_percentage|floatformat:2 }}%</h3>
+            <p>Overall Percentage</p>
+        </div>
+
+    </div>
+
+    <div class="table-box">
+
+        <h3>Exam-wise Results</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Exam Name</th>
+                    <th>Total Marks</th>
+                    <th>Obtained Marks</th>
+                    <th>Percentage</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in marks %}
+
+                <tr>
+                    <td>{{ record.exam.exam_name }}</td>
+                    <td>{{ record.exam.total_marks }}</td>
+                    <td>{{ record.obtained_marks }}</td>
+                    <td>{{ record.percentage|floatformat:2 }}%</td>
+
+                    <td>
+                        {% if record.result_status == 'Pass' %}
+                            <span class="pass">Pass</span>
+                        {% else %}
+                            <span class="fail">Fail</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5">No exam results found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

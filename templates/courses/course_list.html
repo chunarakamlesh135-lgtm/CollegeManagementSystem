@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2980b9;
+            color: white;
+        }
+
+        a {
+            color: #2980b9;
+            text-decoration: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .edit-btn {
+    display: inline-block;
+    background-color: #16a34a;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    margin-right: 8px;
+}
+
+.edit-btn:hover {
+    background-color: #15803d;
+    color: white;
+}
+
+.delete-btn {
+    display: inline-block;
+    background-color: #dc2626;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.delete-btn:hover {
+    background-color: #b91c1c;
+    color: white;
+}
+.delete-btn {
+    display: inline-block;
+    background-color: #dc2626;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    margin-left: 8px;
+}
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    white-space: nowrap;
+}
+
+.edit-btn,
+.delete-btn {
+    margin: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Registered Courses</h1>
+
+    <a href="{% url 'course_register' %}">
+        <button type="button">Add New Course</button>
+    </a>
+
+    <br><br>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Course Name</th>
+            <th>Course Code</th>
+            <th>Duration</th>
+            <th>Fees</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.id }}</td>
+            <td>{{ course.course_name }}</td>
+            <td>{{ course.course_code }}</td>
+            <td>{{ course.duration }}</td>
+            <td>₹{{ course.fees }}</td>
+            <td>{{ course.description }}</td>
+            <td>
+                <div class="action-buttons">
+                    <a href="{% url 'edit_course' course.id %}" class="edit-btn">Edit</a>
+
+                    <a href="{% url 'delete_course' course.id %}" class="delete-btn">Delete</a>
+                <div>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="7">No courses registered yet.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

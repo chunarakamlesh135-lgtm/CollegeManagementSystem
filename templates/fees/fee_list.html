@@ -1,0 +1,94 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fees List</title>
+    <link rel="stylesheet" href="{% static 'css/fees.css' %}">
+</head>
+<body>
+
+    <h2>Student Fees List</h2>
+
+    <!-- Fees Summary Cards -->
+    <div class="fee-summary">
+
+        <div class="summary-card total-card">
+            <h3>Total Fees</h3>
+            <h2>₹{{ total_fees }}</h2>
+        </div>
+
+        <div class="summary-card paid-card">
+            <h3>Paid Fees</h3>
+            <h2>₹{{ paid_fees }}</h2>
+        </div>
+
+        <div class="summary-card remaining-card">
+            <h3>Remaining Fees</h3>
+            <h2>₹{{ remaining_fees }}</h2>
+        </div>
+
+    </div>
+
+    <a href="{% url 'fee_register' %}" class="add-fee-btn">
+        Add New Fee
+    </a>
+
+    <br><br>
+
+    <div class="fee-table-wrapper">
+
+        <table class="fee-table">
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Total Fees</th>
+                <th>Paid Amount</th>
+                <th>Remaining Fees</th>
+                <th>Payment Date</th>
+                <th>Payment Mode</th>
+                <th>Description</th>
+                <th>Payment Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for fee in fees %}
+            <tr>
+                <td>{{ fee.id }}</td>
+                <td>{{ fee.student.full_name }}</td>
+                <td>₹{{ fee.total_fees }}</td>
+                <td>₹{{ fee.paid_amount }}</td>
+                <td>₹{{ fee.remaining_fees }}</td>
+                <td>{{ fee.payment_date }}</td>
+                <td>{{ fee.payment_mode }}</td>
+                <td>{{ fee.description }}</td>
+
+                <td>
+                    {% if fee.paid_amount >= fee.total_fees %}
+                        <span class="status-paid">Paid</span>
+                    {% elif fee.paid_amount > 0 %}
+                        <span class="status-partial">Partial</span>
+                    {% else %}
+                        <span class="status-pending">Pending</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{% url 'edit_fee' fee.id %}" class="edit-btn">Edit</a>
+
+                    <a href="{% url 'delete_fee' fee.id %}" class="delete-btn">Delete</a>
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="10">No Fee Records Found</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+
+/* General Page Design */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fc;
+    margin: 0;
+    padding: 30px;
+    color: #263238;
+}
+
+/* Main Heading */
+h2 {
+    color: #1e3a5f;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* Form Design */
+form {
+    background-color: white;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* Labels */
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #34495e;
+}
+
+/* Input Fields */
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #d5dce5;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Buttons */
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Table Design */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+th {
+    background-color: #1e40af;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+tr:hover {
+    background-color: #eff6ff;
+}
+
+/* Links */
+a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Fees List Dashboard */
+.fee-container {
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.fee-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.fee-header h2 {
+    margin: 0;
+    text-align: left;
+}
+
+.add-fee-btn {
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.add-fee-btn:hover {
+    background: #1d4ed8;
+    color: white;
+}
+
+.fee-table-wrapper {
+    overflow-x: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.fee-table {
+    min-width: 950px;
+    margin-top: 0;
+    box-shadow: none;
+}
+
+.fee-table th {
+    background: #1e3a5f;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.fee-table td {
+    padding: 14px 12px;
+}
+
+.edit-btn {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 7px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 5px;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 7px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.edit-btn:hover, .delete-btn:hover {
+    text-decoration: none;
+    opacity: 0.8;
+}
+/* Edit Button - Green */
+.edit-btn {
+    background-color: #16a34a;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.edit-btn:hover {
+    background-color: #15803d;
+    color: white;
+}
+
+/* Delete Button - Red */
+.delete-btn {
+    background-color: #dc2626;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.delete-btn:hover {
+    background-color: #b91c1c;
+    color: white;
+}
+.edit-btn {
+    margin-right: 10px;
+}
+
+.delete-btn {
+    margin-left: 5px;
+}
+.edit-btn,
+.delete-btn {
+    display: inline-block;
+    margin: 5px;
+    min-width: 55px;
+    text-align: center;
+}
+
+/* Fees Summary Cards */
+.fee-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.summary-card {
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.summary-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.summary-card h2 {
+    font-size: 28px;
+    text-align: left;
+    margin: 0;
+}
+
+.total-card {
+    background: #dbeafe;
+    border-left: 5px solid #2563eb;
+    color: #1e40af;
+}
+
+.paid-card {
+    background: #dcfce7;
+    border-left: 5px solid #16a34a;
+    color: #166534;
+}
+
+.remaining-card {
+    background: #fee2e2;
+    border-left: 5px solid #dc2626;
+    color: #991b1b;
+}
+
+/* Mobile Responsive */
+@media (max-width: 700px) {
+    .fee-summary {
+        grid-template-columns: 1fr;
+    }
+}
+.status-paid {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.status-partial {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}

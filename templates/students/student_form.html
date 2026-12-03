@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Registration Form</h1>
+        <p>College Management System</p>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label>Full Name</label>
+            <input type="text" name="full_name" placeholder="Enter Full Name" required>
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter Email" required>
+            <label>Phone Number</label>
+            <input type="text" name="phone" placeholder="Enter Phone Number" required>
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <label>Date Of Birth</label>
+            <input type="date" name="date_of_birth" required>
+            <label>Address</label>
+            <textarea name="address" placeholder="Enter Address" required></textarea>
+            <label>Student Photo:</label>
+            <input type="file" name="photo" accept="image/*">
+            <button type="submit">Register Student</button>
+        </form>
+    </div>
+</body>
+</html>

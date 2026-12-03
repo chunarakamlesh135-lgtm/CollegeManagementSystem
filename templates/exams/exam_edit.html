@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Exam</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #ddd;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Exam</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Exam Name</label>
+        <input type="text" name="exam_name"
+               value="{{ exam.exam_name }}" required>
+
+        <label>Course</label>
+        <input type="text" name="course"
+               value="{{ exam.course }}" required>
+
+        <label>Exam Date</label>
+        <input type="date" name="exam_date"
+               value="{{ exam.exam_date|date:'Y-m-d' }}" required>
+
+        <label>Start Time</label>
+        <input type="time" name="start_time"
+               value="{{ exam.start_time|time:'H:i' }}" required>
+
+        <label>End Time</label>
+        <input type="time" name="end_time"
+               value="{{ exam.end_time|time:'H:i' }}" required>
+
+        <label>Total Marks</label>
+        <input type="number" name="total_marks"
+               value="{{ exam.total_marks }}" min="1" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="4">{{ exam.description }}</textarea>
+
+        <button type="submit">Update Exam</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

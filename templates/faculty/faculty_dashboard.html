@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Dashboard</title>
+<link rel="stylesheet" href="{% static 'css/faculty.css' %}">
+</head>
+<body>
+<nav class="navbar">
+    <h2>College Management System</h2>
+    <p class="welcome-user">
+    Welcome, {{ request.user.username }}!
+</p>
+    <div class="nav-links">
+        <a href="{% url 'faculty_dashboard' %}">Dashboard</a>
+        <a href="{% url 'add_faculty' %}">Add Faculty</a>
+        <a href="{% url 'faculty_list' %}">Faculty List</a>
+        <form method="POST" action="{% url 'user_logout' %}">
+            {% csrf_token %}
+             <button type="submit">Logout</button>
+        </form>
+    </div>
+</nav>
+
+    <h1>Faculty Dashboard</h1>
+
+    <hr>
+
+<h2>Department Statistics</h2>
+
+<table>
+    <tr>
+        <th>Department Name</th>
+        <th>Total Faculty</th>
+    </tr>
+
+    {% for dept in department_data %}
+    <tr>
+        <td>{{ dept.department }}</td>
+        <td>{{ dept.total }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No Department Data Available</td>
+    </tr>
+    {% endfor %}
+</table>
+<hr>
+
+<h2>Recently Added Faculty</h2>
+
+<table>
+    <tr>
+        <th>Faculty Name</th>
+        <th>Department</th>
+        <th>Designation</th>
+        <th>Email</th>
+    </tr>
+
+    {% for faculty in recent_faculty %}
+    <tr>
+        <td>{{ faculty.full_name }}</td>
+        <td>{{ faculty.department }}</td>
+        <td>{{ faculty.designation }}</td>
+        <td>{{ faculty.email }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No Faculty Added Yet</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<a href="{% url 'faculty_list' %}">View All Faculty</a>
+<a href="{% url 'add_faculty' %}">Add New Faculty</a>
+    <div class="card">
+        <h3>Total Faculty</h3>
+        <h2>{{ total_faculty }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Departments</h3>
+        <h2>{{ total_departments }}</h2>
+    </div>
+
+</div>   
+    <th>Total Faculty</th>
+        </tr>
+
+        {% for dept in department_data %}
+        <tr>
+            <td>{{ dept.department }}</td>
+            <td>{{ dept.total }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No Data Available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <h2>Recently Added Faculty</h2>
+
+    {% for faculty in recent_faculty %}
+        <p>
+            {{ faculty.full_name }} -
+            {{ faculty.department }}
+        </p>
+    {% empty %}
+        <p>No Faculty Found</p>
+    {% endfor %}
+
+    <br>
+
+    <a href="{% url 'faculty_list' %}">View All Faculty</a>
+
+    <br><br>
+
+    <a href="{% url 'add_faculty' %}">Add New Faculty</a>
+
+</body>
+</html>
