@@ -17,3 +17,12 @@ env/
 
 # VS Code
 .vscode/
+
+# Database Backups
+db_sqlite_backup.sqlite3
+backup.json
+sqlite_data.json
+sqlite_data_utf8.json
+
+# Python Environment
+*.log
