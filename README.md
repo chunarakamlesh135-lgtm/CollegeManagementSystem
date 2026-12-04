@@ -123,8 +123,3 @@ College Management System Project
 
 **Status:** Development Completed – Testing and Improvements Ongoing
 
-## Developer
-
-College Management System Project
-
-**Status:** Development Completed – Testing and Improvements Ongoing
